@@ -1,0 +1,53 @@
+# AWS EC2 Web Server Setup Commands
+
+This document lists all the commands used to deploy a secure web server on AWS EC2 with Nginx and Let's Encrypt.
+
+## 1. Connect to the EC2 Instance
+
+```bash
+# Connect via EC2 instance conect
+
+```
+
+## 2. Update the System and Install Nginx
+
+```bash
+# Get the latest package lists
+sudo apt update && sudo apt upgrade -y
+
+# Install the Nginx web server
+sudo apt install nginx -y
+
+# Check that Nginx is running
+sudo systemctl status nginx
+```
+
+## 3. Allow Firewall Traffic
+
+```bash
+# Ensure the firewall allows HTTP, HTTPS, and SSH
+
+```
+
+## 4. Install Certbot and Get SSL Certificate
+
+```bash
+# Install Certbot for Nginx
+sudo apt install certbot python3-certbot-nginx -y
+
+# Get the SSL certificate from Let's Encrypt (internee-pk-project.duckdns.org)
+sudo certbot --nginx -d internee-pk-project.duckdns.org
+
+# Test the automatic renewal process
+sudo certbot renew --dry-run
+```
+
+## 5. Verify the Setup
+
+```bash
+# Check the final Nginx configuration
+sudo nginx -t
+
+# Restart Nginx to apply all changes
+sudo systemctl restart nginx
+```
